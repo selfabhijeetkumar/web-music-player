@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Music Player</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- =============================================
+         Main application wrapper
+         ============================================= -->
+    <main class="app" role="main">
+
+      <!-- ── Player Card ── -->
+      <section class="player-card" aria-label="Music player">
+
+        <!-- Album art placeholder -->
+        <div class="album-art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="album-art__icon">
+            <circle cx="50" cy="50" r="40" fill="var(--accent-2)" opacity="0.25"/>
+            <circle cx="50" cy="50" r="14" fill="var(--accent-1)" opacity="0.6"/>
+            <circle cx="50" cy="50" r="5"  fill="var(--bg-card)"/>
+            <!-- Optional: replace the entire .album-art element with an <img> tag
+                 to show actual album artwork when available. -->
+          </svg>
+        </div>
+
+        <!-- Song info -->
+        <div class="song-info">
+          <p
+            id="song-title"
+            class="song-info__title"
+            aria-live="polite"
+            aria-atomic="true"
+          >No song loaded</p>
+          <p
+            id="song-artist"
+            class="song-info__artist"
+            aria-live="polite"
+            aria-atomic="true"
+          >—</p>
+        </div>
+
+        <!-- Progress bar + time stamps -->
+        <div class="progress-container" role="group" aria-label="Playback progress">
+          <input
+            type="range"
+            id="progress-bar"
+            class="progress-bar"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Seek"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-valuetext="0:00 of 0:00"
+          />
+          <div class="time-display" aria-live="off">
+            <span id="current-time" class="time-display__current">0:00</span>
+            <span id="total-duration" class="time-display__total">0:00</span>
+          </div>
+        </div>
+
+        <!-- Playback controls -->
+        <div class="controls" role="group" aria-label="Playback controls">
+          <button
+            id="btn-prev"
+            class="controls__btn controls__btn--secondary"
+            aria-label="Previous song"
+            title="Previous (←)"
+          >
+            <!-- Previous icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+
+          <button
+            id="btn-play-pause"
+            class="controls__btn controls__btn--primary"
+            aria-label="Play"
+            title="Play / Pause (Space)"
+            aria-pressed="false"
+          >
+            <!-- Play icon (swapped via JS) -->
+            <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" aria-hidden="true" class="hidden"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg>
+          </button>
+
+          <button
+            id="btn-next"
+            class="controls__btn controls__btn--secondary"
+            aria-label="Next song"
+            title="Next (→)"
+          >
+            <!-- Next icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6zm8.5 0h2V6h-2z"/></svg>
+          </button>
+        </div>
+
+        <!-- Volume control -->
+        <div class="volume-container" role="group" aria-label="Volume control">
+          <label for="volume-slider" class="volume-container__label" aria-label="Volume">
+            <!-- Volume icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.6-4.1v8.2c1.5-.7 2.6-2.2 2.6-4.1zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>
+          </label>
+          <input
+            type="range"
+            id="volume-slider"
+            class="volume-slider"
+            min="0"
+            max="1"
+            value="0.8"
+            step="0.05"
+            aria-label="Volume"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="80"
+            aria-valuetext="Volume 80%"
+          />
+          <span id="volume-display" class="volume-container__display" aria-live="polite">80%</span>
+        </div>
+
+      </section><!-- /.player-card -->
+
+      <!-- ── Playlist Panel ── -->
+      <section class="playlist-panel" aria-label="Playlist">
+        <h2 class="playlist-panel__heading">Playlist</h2>
+        <ol
+          id="playlist"
+          class="playlist"
+          role="listbox"
+          aria-label="Song list"
+          aria-live="polite"
+        >
+          <!-- Song items are injected by script.js -->
+        </ol>
+      </section><!-- /.playlist-panel -->
+
+    </main><!-- /.app -->
+
+    <!-- Hidden audio element (controlled entirely by JS) -->
+    <audio id="audio-player" aria-hidden="true"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>

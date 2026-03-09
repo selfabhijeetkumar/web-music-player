@@ -1,0 +1,519 @@
+/* ==========================================================
+   Web Music Player – style.css
+   Modern dark theme with blue/purple accents.
+   Uses CSS custom properties (variables) for easy theming.
+   Responsive layout with Flexbox and CSS Grid.
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. CSS Custom Properties (Theme Variables)
+   ---------------------------------------------------------- */
+:root {
+  /* Background colors */
+  --bg-page:        #0f0f13;   /* page background          */
+  --bg-card:        #1a1a24;   /* player card background   */
+  --bg-playlist:    #14141e;   /* playlist panel bg        */
+  --bg-item:        #1f1f2e;   /* individual playlist item */
+  --bg-item-hover:  #26263a;   /* hovered playlist item    */
+  --bg-item-active: #2c2048;   /* currently-playing item   */
+
+  /* Accent colors */
+  --accent-1:       #7c5cbf;   /* primary purple           */
+  --accent-2:       #4d8ef7;   /* secondary blue           */
+  --accent-gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+
+  /* Text colors */
+  --text-primary:   #e8e8f0;
+  --text-secondary: #9090b0;
+  --text-accent:    #a98ef4;
+
+  /* Control colors */
+  --ctrl-bg:        #25253a;
+  --ctrl-hover:     #30305a;
+  --ctrl-active:    var(--accent-1);
+
+  /* Range / slider track */
+  --track-bg:       #2a2a3e;
+  --track-filled:   var(--accent-1);
+
+  /* Focus ring */
+  --focus-ring:     2px solid var(--accent-2);
+  --focus-offset:   3px;
+
+  /* Spacing & shape */
+  --radius-card:    18px;
+  --radius-btn:     50%;
+  --radius-item:    10px;
+  --padding-card:   28px;
+  --gap:            16px;
+
+  /* Typography */
+  --font-family:    'Segoe UI', system-ui, sans-serif;
+  --font-size-base: 1rem;
+}
+
+/* ----------------------------------------------------------
+   2. Reset & Base
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* ----------------------------------------------------------
+   3. Focus Styles (accessibility)
+   ---------------------------------------------------------- */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: 4px;
+}
+
+/* ----------------------------------------------------------
+   4. Utility
+   ---------------------------------------------------------- */
+.hidden {
+  display: none !important;
+}
+
+/* ----------------------------------------------------------
+   5. App Layout
+   Uses CSS Grid: player card + playlist side-by-side on
+   wide screens, stacked on narrow screens.
+   ---------------------------------------------------------- */
+.app {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  grid-template-rows: auto;
+  gap: var(--gap);
+  width: 100%;
+  max-width: 800px;
+  align-items: start;
+}
+
+/* ----------------------------------------------------------
+   6. Player Card
+   ---------------------------------------------------------- */
+.player-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: var(--padding-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* 6a. Album Art */
+.album-art {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--bg-playlist);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(76, 100, 200, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+.album-art__icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* Optional: real image inside album-art */
+.album-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 6b. Song Info */
+.song-info {
+  text-align: center;
+  width: 100%;
+}
+
+.song-info__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-info__artist {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* 6c. Progress Bar */
+.progress-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Range input shared styles */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track-bg);
+  outline: none;
+  cursor: pointer;
+  /* Filled track portion via inline gradient set by JS */
+}
+
+/* Thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  box-shadow: 0 0 6px rgba(124, 92, 191, 0.6);
+  transition: transform 0.15s;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  border: none;
+  box-shadow: 0 0 6px rgba(124, 92, 191, 0.6);
+  transition: transform 0.15s;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:focus::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+input[type="range"]:hover::-moz-range-thumb,
+input[type="range"]:focus::-moz-range-thumb {
+  transform: scale(1.2);
+}
+
+/* Progress bar specifically */
+.progress-bar {
+  /* filled portion updated dynamically via JS background style */
+}
+
+/* Time display */
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* 6d. Playback Controls */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.controls__btn {
+  background: var(--ctrl-bg);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  border-radius: var(--radius-btn);
+  flex-shrink: 0;
+}
+
+.controls__btn svg {
+  fill: currentColor;
+}
+
+.controls__btn:hover {
+  background: var(--ctrl-hover);
+}
+
+.controls__btn:active {
+  transform: scale(0.93);
+}
+
+/* Secondary (prev / next) */
+.controls__btn--secondary {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+
+.controls__btn--secondary svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Primary (play / pause) */
+.controls__btn--primary {
+  width: 58px;
+  height: 58px;
+  background: var(--accent-gradient);
+  box-shadow: 0 4px 18px rgba(124, 92, 191, 0.45);
+  padding: 14px;
+}
+
+.controls__btn--primary svg {
+  width: 28px;
+  height: 28px;
+}
+
+.controls__btn--primary:hover {
+  background: linear-gradient(135deg, #9068d9, #64a2ff);
+  box-shadow: 0 6px 24px rgba(124, 92, 191, 0.65);
+}
+
+/* 6e. Volume Control */
+.volume-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.volume-container__label {
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.volume-container__label svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.volume-slider {
+  flex: 1;
+  height: 5px;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--accent-2);
+  box-shadow: 0 0 5px rgba(77, 142, 247, 0.5);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--accent-2);
+  box-shadow: 0 0 5px rgba(77, 142, 247, 0.5);
+}
+
+.volume-container__display {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ----------------------------------------------------------
+   7. Playlist Panel
+   ---------------------------------------------------------- */
+.playlist-panel {
+  background: var(--bg-playlist);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  max-height: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.playlist-panel__heading {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+/* Scrollable list */
+.playlist {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-1) transparent;
+  padding-right: 4px;
+}
+
+.playlist::-webkit-scrollbar {
+  width: 5px;
+}
+
+.playlist::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.playlist::-webkit-scrollbar-thumb {
+  background: var(--accent-1);
+  border-radius: 3px;
+}
+
+/* Playlist item */
+.playlist__item {
+  background: var(--bg-item);
+  border-radius: var(--radius-item);
+  padding: 10px 14px;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.18s;
+  border: 1px solid transparent;
+}
+
+.playlist__item:hover {
+  background: var(--bg-item-hover);
+}
+
+/* Active / currently-playing highlight */
+.playlist__item--active {
+  background: var(--bg-item-active);
+  border-color: rgba(124, 92, 191, 0.4);
+}
+
+.playlist__item--active .playlist__item-title {
+  color: var(--text-accent);
+}
+
+/* Item index number */
+.playlist__item-index {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  min-width: 20px;
+  text-align: right;
+}
+
+.playlist__item--active .playlist__item-index {
+  /* replaced by animated equaliser icon (CSS-only) */
+  visibility: hidden;
+  position: relative;
+}
+
+/* Small "playing" bars animation shown on active item */
+.playlist__item--active .playlist__item-index::after {
+  content: '▶';
+  visibility: visible;
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--accent-2);
+  font-size: 0.78rem;
+}
+
+/* Song title + artist text */
+.playlist__item-info {
+  overflow: hidden;
+}
+
+.playlist__item-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.playlist__item-artist {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Duration badge (optional) */
+.playlist__item-duration {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ----------------------------------------------------------
+   8. Responsive Breakpoints
+   ---------------------------------------------------------- */
+
+/* Medium screens: stack layout */
+@media (max-width: 680px) {
+  .app {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .player-card {
+    padding: 22px 18px;
+  }
+
+  .album-art {
+    width: 140px;
+    height: 140px;
+  }
+
+  .playlist-panel {
+    max-height: 300px;
+  }
+}
+
+/* Small screens */
+@media (max-width: 420px) {
+  .controls__btn--primary {
+    width: 52px;
+    height: 52px;
+  }
+
+  .controls__btn--secondary {
+    width: 40px;
+    height: 40px;
+  }
+}
